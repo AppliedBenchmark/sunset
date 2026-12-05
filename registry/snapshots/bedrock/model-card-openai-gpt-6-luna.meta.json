@@ -3,9 +3,9 @@
   "urls": [
     "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-luna.html"
   ],
-  "fetched_at": "2026-10-10T13:32:01Z",
-  "etag": "\"Sg3q/zou3ul240s4wQSH0AI85pY=-gzip\"",
-  "last_modified": "Sat, 10 Oct 2026 07:14:28 GMT",
-  "sha256": "4e6b4404e46e071340e0ad506c06ed60b05f626cb6d115b872932618b2c9c25c",
+  "fetched_at": "2026-12-05T14:18:02Z",
+  "etag": "\"AknaKWf1PwELYB+gHTfTU+PKLOk=-gzip\"",
+  "last_modified": "Sat, 05 Dec 2026 09:15:24 GMT",
+  "sha256": "e8216c0ed00012028ed51577c46c2ccffd2b074d0ec8d6da040bcb6257b3e99e",
   "normalizer_version": 1
 }
