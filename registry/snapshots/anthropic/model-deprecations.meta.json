@@ -1,9 +1,9 @@
 {
   "source": "anthropic/model-deprecations",
   "urls": ["https://platform.claude.com/docs/en/about-claude/model-deprecations.md"],
-  "fetched_at": "2026-10-10T13:36:26Z",
+  "fetched_at": "2026-12-05T14:18:01Z",
   "etag": null,
   "last_modified": null,
-  "sha256": "eb59537fa27099e0d45e32de667445bc547644051e4b69eaed6d1674c8bbc53e",
+  "sha256": "03a89cb5d88ec7cdf253890d2684d118c3ef158aa56da0c5e76498689dea3a70",
   "normalizer_version": 1
 }
