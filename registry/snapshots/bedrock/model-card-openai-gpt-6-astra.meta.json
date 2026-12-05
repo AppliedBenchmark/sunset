@@ -3,9 +3,9 @@
   "urls": [
     "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-astra.html"
   ],
-  "fetched_at": "2026-10-10T13:32:01Z",
-  "etag": "\"2HTLe75Mm/qM9CE5+H9kvx3COfg=-gzip\"",
-  "last_modified": "Sat, 10 Oct 2026 07:14:17 GMT",
-  "sha256": "db8cf53de01099aeee9eec84e5535a9d7f9c21248705a6da8ded4a0a0d4689a7",
+  "fetched_at": "2026-12-05T14:18:02Z",
+  "etag": "\"gemB10ArqFME+haww/aBJ1eYieI=-gzip\"",
+  "last_modified": "Sat, 05 Dec 2026 09:15:21 GMT",
+  "sha256": "bfbfa735791342817ec7b243bfbad4204dc9b1588e6714755feab93fcaa5b2a5",
   "normalizer_version": 1
 }
