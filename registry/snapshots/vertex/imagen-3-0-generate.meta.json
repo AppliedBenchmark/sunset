@@ -3,9 +3,9 @@
   "urls": [
     "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/imagen/3-0-generate?hl=en"
   ],
-  "fetched_at": "2026-10-08T20:00:48Z",
+  "fetched_at": "2026-12-12T20:41:59Z",
   "etag": null,
-  "last_modified": "Wed, 07 Oct 2026 08:25:13 GMT",
-  "sha256": "97e853a70b9aaed5dbd1fffe31d7da0a526ea3368cca73bee5e2ec732b20c23c",
+  "last_modified": "Sat, 05 Dec 2026 00:48:06 GMT",
+  "sha256": "109b43669cce5f64b4499fe4a9fc16607e2e79b2e0dcd17a7db9a642e4d12ff2",
   "normalizer_version": 1
 }

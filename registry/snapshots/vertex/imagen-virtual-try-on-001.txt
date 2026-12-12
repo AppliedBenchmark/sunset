@@ -1,6 +1,6 @@
-### Vertex AI documentation is no longer being updated
+### Generative AI services on Vertex AI are now part of the Gemini platform
 
-Vertex AI's services are now part of Gemini Enterprise Agent Platform. See the most up-to-date information in the Agent Platform documentation.
+See the Gemini platform documentation. This site retains documentation for deprecated services and models that won't migrate to the Gemini platform.
 
 - Home
 -
@@ -11,8 +11,6 @@ AI and ML
 Vertex AI
 -
 Generative AI on Vertex AI
--
-Guides
 
 # Virtual Try-On 001 Stay organized with collections Save and categorize content based on your preferences.
 
