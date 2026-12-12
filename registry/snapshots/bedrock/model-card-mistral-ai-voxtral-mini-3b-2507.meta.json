@@ -3,9 +3,9 @@
   "urls": [
     "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-mistral-ai-voxtral-mini-3b-2507.html"
   ],
-  "fetched_at": "2026-10-08T19:48:41Z",
-  "etag": "\"ZvuFeOrnk1qzPg79g9y9ID9N4Gw=-gzip\"",
-  "last_modified": "Thu, 08 Oct 2026 19:30:30 GMT",
-  "sha256": "175a153c93a4faeef3adcce1f53a52b25264ac7c13c4e7cafdd43ae7bbccf8e0",
+  "fetched_at": "2026-12-12T20:41:58Z",
+  "etag": "\"Gq0PVMeLqS3UL+8Q/YTXUo2ddQo=-gzip\"",
+  "last_modified": "Sat, 12 Dec 2026 03:17:09 GMT",
+  "sha256": "74c843b7d25c938769d4c559a4f64afc563f97be69106321f08abca4b879d22d",
   "normalizer_version": 1
 }

@@ -3,9 +3,9 @@
   "urls": [
     "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-haiku-5-5.html"
   ],
-  "fetched_at": "2026-10-08T19:48:41Z",
-  "etag": "\"MW6P0Hby1/5N7LX8DWMKZv34ZSs=-gzip\"",
-  "last_modified": "Thu, 08 Oct 2026 19:30:22 GMT",
-  "sha256": "21b307b513464e7241dbb10bc9f40e697841cce5e890700907869ed217279322",
+  "fetched_at": "2026-12-12T20:41:58Z",
+  "etag": "\"+5ydSMl+ssqxheNJ09CVnNagKk4=-gzip\"",
+  "last_modified": "Sat, 12 Dec 2026 03:17:29 GMT",
+  "sha256": "25ed7893918a75c9736b3e608983127f70b9e9d4c43b666fb45a0c38478ec9dd",
   "normalizer_version": 1
 }

@@ -3,9 +3,9 @@
   "urls": [
     "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-mistral-ai-mistral-7b-instruct.html"
   ],
-  "fetched_at": "2026-10-08T19:48:41Z",
-  "etag": "\"1/Mzdr1nUgpuzYNBRTBD2mwxFpM=-gzip\"",
-  "last_modified": "Thu, 08 Oct 2026 19:30:14 GMT",
-  "sha256": "81a57dd844790f7cd71a65cbfed8016a1c39835f04f22d7c08fe37d406110b25",
+  "fetched_at": "2026-12-12T20:41:58Z",
+  "etag": "\"duBW9kbtghdpsOjyIgHD7RLNYpw=-gzip\"",
+  "last_modified": "Sat, 12 Dec 2026 03:17:14 GMT",
+  "sha256": "92741e0c3d87f2bc751266301dbd78b3d658a009c96d26522eae7203e14ade8a",
   "normalizer_version": 1
 }

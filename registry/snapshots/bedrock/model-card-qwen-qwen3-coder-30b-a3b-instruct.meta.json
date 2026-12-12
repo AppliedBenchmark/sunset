@@ -3,9 +3,9 @@
   "urls": [
     "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-qwen-qwen3-coder-30b-a3b-instruct.html"
   ],
-  "fetched_at": "2026-10-08T19:48:41Z",
-  "etag": "\"wxmHabQjHZmKONZrVSdLtBZgYqE=-gzip\"",
-  "last_modified": "Thu, 08 Oct 2026 19:30:26 GMT",
-  "sha256": "ba3cc27b002a5677c6d0dbee1734fdc728e3e8ff0c7bcf29188a9a0ea3818f41",
+  "fetched_at": "2026-12-12T20:41:58Z",
+  "etag": "\"0nvQLsmshBpe8kNGje6pW/NKbL8=-gzip\"",
+  "last_modified": "Sat, 12 Dec 2026 03:17:11 GMT",
+  "sha256": "db09ccf26c7f6438cea7fe2f4851726db032a6ddad002dc0c61e397fece6d559",
   "normalizer_version": 1
 }

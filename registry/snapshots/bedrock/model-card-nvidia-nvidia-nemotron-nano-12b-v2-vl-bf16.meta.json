@@ -3,9 +3,9 @@
   "urls": [
     "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-nvidia-nvidia-nemotron-nano-12b-v2-vl-bf16.html"
   ],
-  "fetched_at": "2026-10-08T19:48:41Z",
-  "etag": "\"UuqWx24LMqIXWG/AV1W5ssXkok0=-gzip\"",
-  "last_modified": "Thu, 08 Oct 2026 19:30:29 GMT",
-  "sha256": "c5cff7ba4ce1708a5ff8364e57dbd66152a989ce6c1a855bf36156cd3e4cffdc",
+  "fetched_at": "2026-12-12T20:41:58Z",
+  "etag": "\"vd2+w2KRlEkxWPtNWRZ8bSJ5tXM=-gzip\"",
+  "last_modified": "Sat, 12 Dec 2026 03:17:25 GMT",
+  "sha256": "a805239fa101dfa341ebe6029968db68c337c12415b41eadce5b444fea1b27b0",
   "normalizer_version": 1
 }

@@ -3,9 +3,9 @@
   "urls": [
     "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-deepseek-deepseek-r1.html"
   ],
-  "fetched_at": "2026-10-08T19:48:41Z",
-  "etag": "\"AqoQZGxKRyt7szUrRDwA3STfmBk=-gzip\"",
-  "last_modified": "Thu, 08 Oct 2026 19:30:17 GMT",
-  "sha256": "5ae9f3878b716c3107f68da90d19fb70c53a422ab03d3c1179e53d88ac69b28f",
+  "fetched_at": "2026-12-12T20:41:58Z",
+  "etag": "\"bvmA9DG7+HSrwxB+sDGiMwJ7N2c=-gzip\"",
+  "last_modified": "Sat, 12 Dec 2026 03:17:29 GMT",
+  "sha256": "2a3f111ed398799e82ccbe2c51c0bd74833cfb61fe75bd3eaf3ba66559036627",
   "normalizer_version": 1
 }
