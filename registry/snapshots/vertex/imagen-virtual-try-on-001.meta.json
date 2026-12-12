@@ -3,9 +3,9 @@
   "urls": [
     "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/imagen/virtual-try-on-001?hl=en"
   ],
-  "fetched_at": "2026-10-08T20:00:48Z",
+  "fetched_at": "2026-12-12T20:41:59Z",
   "etag": null,
-  "last_modified": "Wed, 07 Oct 2026 08:25:13 GMT",
-  "sha256": "500f44f18f7698a18730fadc7bf3d80d673290cf3ea6ac590f0b88fe8d47164e",
+  "last_modified": "Sat, 05 Dec 2026 00:48:06 GMT",
+  "sha256": "d06baa8ab80bd5126492c5c973bce5cc2abb83c8a51e4c78dff776e88def66c3",
   "normalizer_version": 1
 }

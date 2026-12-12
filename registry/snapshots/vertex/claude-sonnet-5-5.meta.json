@@ -3,9 +3,9 @@
   "urls": [
     "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/claude/sonnet-5-5.md.txt"
   ],
-  "fetched_at": "2026-10-07T23:07:58Z",
+  "fetched_at": "2026-12-12T20:41:59Z",
   "etag": null,
   "last_modified": null,
-  "sha256": "2c44fa5f8528a63612c1d0b1bbf644d5885c15ad52096a90ef204d880426485f",
+  "sha256": "f1f0f026244fe317fbdd64abe263fc302025a77e7a3bafb4c7e5b47908701df4",
   "normalizer_version": 1
 }
