@@ -3,9 +3,9 @@
   "urls": [
     "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-google-gemma-3-27b-pt.html"
   ],
-  "fetched_at": "2026-10-08T19:48:41Z",
-  "etag": "\"/GUpL111bnAgrHLbp+vM71Z8TG8=-gzip\"",
-  "last_modified": "Thu, 08 Oct 2026 19:30:23 GMT",
-  "sha256": "5f9c2681585a6ff98ee910edee85e9f0ed8215e71033623d37d199952a62f1b8",
+  "fetched_at": "2026-12-12T20:41:58Z",
+  "etag": "\"4pUOCtFQzRfbNEsjIFV95qBOV6E=-gzip\"",
+  "last_modified": "Sat, 12 Dec 2026 03:17:27 GMT",
+  "sha256": "f455f7618ad77e230fb00c3db6c3d2c5f6aeb16b1c5810ecc3bfdb775d08adf0",
   "normalizer_version": 1
 }

@@ -3,9 +3,9 @@
   "urls": [
     "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-zai-glm-4-7-flash.html"
   ],
-  "fetched_at": "2026-10-08T19:48:41Z",
-  "etag": "\"n9PzDNZAooAx72AAx0I3pbYUK5s=-gzip\"",
-  "last_modified": "Thu, 08 Oct 2026 19:30:26 GMT",
-  "sha256": "055bbbdb74b0bf2d665a01e51a77d5c2ff52a61fe7fdfa331851f0d436992266",
+  "fetched_at": "2026-12-12T20:41:58Z",
+  "etag": "\"R/PSJKrwRxAxxeaqqR2NjhanlT4=-gzip\"",
+  "last_modified": "Sat, 12 Dec 2026 03:17:19 GMT",
+  "sha256": "d7f36d23e6ad548cb1341411c57d1a34bbe6b3d7ba60498d439801fc6acdff87",
   "normalizer_version": 1
 }
