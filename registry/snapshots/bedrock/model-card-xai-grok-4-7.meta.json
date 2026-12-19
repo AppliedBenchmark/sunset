@@ -1,9 +1,9 @@
 {
   "source": "bedrock/model-card-xai-grok-4-7",
   "urls": ["https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-xai-grok-4-7.html"],
-  "fetched_at": "2026-10-07T23:07:58Z",
-  "etag": "\"GxLu3/nVrMbJgI3UgpJOtWx/r4M=-gzip\"",
-  "last_modified": "Wed, 07 Oct 2026 23:03:28 GMT",
-  "sha256": "f2113488d3f56d9d1c7e5f54dc9fe74a91bd4b497291f0f79fdf0a14980b5aab",
+  "fetched_at": "2026-12-19T10:43:47Z",
+  "etag": "\"1zoxBiQIJgC5sREfoh3r1E5xPks=-gzip\"",
+  "last_modified": "Sat, 19 Dec 2026 07:15:01 GMT",
+  "sha256": "bdef80ee496e787eee09abe3c131c69c68c6f47e677af3156e5b54f17eb9248a",
   "normalizer_version": 1
 }
