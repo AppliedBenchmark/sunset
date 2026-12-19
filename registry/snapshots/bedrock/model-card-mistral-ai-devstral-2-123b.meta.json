@@ -3,9 +3,9 @@
   "urls": [
     "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-mistral-ai-devstral-2-123b.html"
   ],
-  "fetched_at": "2026-10-08T19:48:41Z",
-  "etag": "\"9e29lNWbPqSBJFVMbPCF00B/4K0=-gzip\"",
-  "last_modified": "Thu, 08 Oct 2026 19:30:24 GMT",
-  "sha256": "77a2db046d33e1d00e3d607ba42d85478a53bee45264e32ed1751cea285dbfd8",
+  "fetched_at": "2026-12-19T10:43:47Z",
+  "etag": "\"nWeJiLzuG+N/G/dZkzzN1oqiJnQ=-gzip\"",
+  "last_modified": "Sat, 19 Dec 2026 07:15:58 GMT",
+  "sha256": "68c90363e52beb883797f92f465a181e08562cc44c9b6af1370eab0eec8d25ce",
   "normalizer_version": 1
 }
