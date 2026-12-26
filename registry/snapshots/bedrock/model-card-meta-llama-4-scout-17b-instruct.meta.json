@@ -3,9 +3,9 @@
   "urls": [
     "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-meta-llama-4-scout-17b-instruct.html"
   ],
-  "fetched_at": "2026-10-08T19:48:41Z",
-  "etag": "\"kR84dx8AcAqhuCF3e77C9h23Yn0=-gzip\"",
-  "last_modified": "Thu, 08 Oct 2026 19:30:14 GMT",
-  "sha256": "7e8e81f70927a66dc687d0ab41824f96a8946154b0e04e634d4495cea4e21cef",
+  "fetched_at": "2026-12-26T11:38:40Z",
+  "etag": "\"Mr97+b+aFv0mjxZsbkH4yv6nZfA=-gzip\"",
+  "last_modified": "Fri, 25 Dec 2026 13:00:01 GMT",
+  "sha256": "c06c34f3b8157ebc1490a6c279240801a832f577beec75085f71edeaf6f3a963",
   "normalizer_version": 1
 }
