@@ -3,9 +3,9 @@
   "urls": [
     "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k2-thinking.html"
   ],
-  "fetched_at": "2026-10-08T19:48:41Z",
-  "etag": "\"yEuUrsudz0jHo0x8UJSxPTyQbbU=-gzip\"",
-  "last_modified": "Thu, 08 Oct 2026 19:30:16 GMT",
-  "sha256": "da837cf2807eac08c603eccec91411d95faee05fda832c3bdfee6a7752b6a2e9",
+  "fetched_at": "2026-12-26T11:38:40Z",
+  "etag": "\"uX/4lIt9wJ7csKrlxM+clc+XW1M=-gzip\"",
+  "last_modified": "Fri, 25 Dec 2026 13:03:35 GMT",
+  "sha256": "665b1761de6e7b56de06c13fb1749f63f581891501d3d89b2c8865625334a92e",
   "normalizer_version": 1
 }

@@ -3,9 +3,9 @@
   "urls": [
     "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-sonnet-5-5.html"
   ],
-  "fetched_at": "2026-10-10T13:32:01Z",
-  "etag": "\"y9n3VOyEdQmj2cmtOJip6Knn/TQ=-gzip\"",
-  "last_modified": "Sat, 10 Oct 2026 07:14:29 GMT",
-  "sha256": "5ca07c86217acfd188890ca1639efb7c460da254aca7297753e40f4e4b8858ab",
+  "fetched_at": "2026-12-26T11:38:40Z",
+  "etag": "\"uKvgQnZAyJkkjZVN/rLP1yZN9yA=-gzip\"",
+  "last_modified": "Fri, 25 Dec 2026 13:03:35 GMT",
+  "sha256": "85bf965f14b46368c4fbeeb639c75fb77bbe83797e80c141d9325f415f1edfed",
   "normalizer_version": 1
 }

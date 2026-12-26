@@ -3,9 +3,9 @@
   "urls": [
     "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-meta-llama-4-maverick-17b-instruct.html"
   ],
-  "fetched_at": "2026-10-08T19:48:41Z",
-  "etag": "\"YR4ZtDV2AlMLiwtXriv9gagR0pU=-gzip\"",
-  "last_modified": "Thu, 08 Oct 2026 19:30:25 GMT",
-  "sha256": "ccfd6f0e1c757f0e5b0b7e0c182ef3283c138e614742c8c8705cf115f106cdc8",
+  "fetched_at": "2026-12-26T11:38:40Z",
+  "etag": "\"t7cRHF9BfZk9DoN1WylkiBsxGQ0=-gzip\"",
+  "last_modified": "Fri, 25 Dec 2026 13:00:07 GMT",
+  "sha256": "10615a682252c792e6e574f13e050711aad7fcc1dbf5566c9ef7661e3c8fc0be",
   "normalizer_version": 1
 }

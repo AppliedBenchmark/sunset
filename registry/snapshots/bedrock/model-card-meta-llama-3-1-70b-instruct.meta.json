@@ -3,9 +3,9 @@
   "urls": [
     "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-meta-llama-3-1-70b-instruct.html"
   ],
-  "fetched_at": "2026-10-08T19:48:41Z",
-  "etag": "\"WBfPn4wP4jV9p+TGXm4bkbawbDE=-gzip\"",
-  "last_modified": "Thu, 08 Oct 2026 19:30:25 GMT",
-  "sha256": "05ddd481481bfd7813900d5fde054830d8ffd2a6df5a94a8d3b819fa69e4ddfc",
+  "fetched_at": "2026-12-26T11:38:40Z",
+  "etag": "\"rj/C/paWr7Gk+RP03ZIKf3XEoYI=-gzip\"",
+  "last_modified": "Fri, 25 Dec 2026 12:59:50 GMT",
+  "sha256": "3d418ba910e3217c310ee0cc9fa167d69dd2e6d99c90632c2c7beff4952032af",
   "normalizer_version": 1
 }

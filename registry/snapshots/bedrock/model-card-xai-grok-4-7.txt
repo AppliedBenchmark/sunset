@@ -4,7 +4,7 @@
 
 ## Model Details
 
-Grok 4.7 is xAI's frontier model, built for coding, agentic tasks, and knowledge work, with support for text and image input. It builds on previous generations of Grok with a focus on long-running agents and more ambitious interactive work. It offers a 500K context window and configurable reasoning efforts (low, medium, high, xhigh).
+Grok 4.7 is xAI's frontier model, built for coding, agentic tasks, and knowledge work, with support for text and image input. It builds on previous generations of Grok with a focus on long-running agents and more ambitious interactive work. It offers a 524,288-token context window shared between input and output, and configurable reasoning efforts (low, medium, high, xhigh).
 
 -
 Model launch date: September 28, 2026
@@ -28,17 +28,20 @@ End User License Agreements and Terms of Use: View
 Model lifecycle: Active
 
 -
-Context window: 500K tokens
+Context window: 524,288 tokens, shared between input and output
+
+-
+Max output tokens: 524,288 minus input tokens
 
 -
 Reasoning: Supported (configurable: low, medium, high, xhigh)
 
 | Input Modalities | Output Modalities | APIs supported | Endpoints supported |
-| Audio | Embedding | Responses | bedrock-runtime |
-| Image | Image | Chat Completions | bedrock-mantle |
-| Speech | Speech | Converse | |
-| Text | Text | Invoke | |
-| Video | Video | | |
+| Audio — No | Embedding — No | Responses — Yes | bedrock-runtime — Yes |
+| Image — Yes | Image — No | Chat Completions — Yes | bedrock-mantle — No |
+| Speech — No | Speech — No | Converse — Yes | |
+| Text — Yes | Text — Yes | Invoke — Yes | |
+| Video — No | Video — No | | |
 
 ## Capabilities and Features
 
@@ -47,7 +50,7 @@ Bedrock Features
 Features supported using bedrock-runtime endpoint
 
 | Supported | Not Supported |
-| Projects (default project only) Invocation logs Response streaming Application inference profiles (Invoke and Converse APIs only; not supported with Responses or Chat Completions APIs) Implicit Prompt Caching Reasoning Structured outputs Guardrails | Server-side tool use Intelligent prompt routing Count tokens |
+| Projects (default project only) — Yes Invocation logs — Yes Response streaming — Yes Application inference profiles — Yes (Invoke and Converse APIs only; not supported with Responses or Chat Completions APIs) Implicit Prompt Caching — Yes Reasoning — Yes Reasoning Summaries (Responses, Converse, and ConverseStream APIs) — Yes Watermarking — Yes (off by default) Structured outputs — Yes Guardrails — Yes Client-side tool calling — Yes Flows — Yes Prompt management — Yes Prompt optimization — Yes (base model ID xai.grok-4.7 only) Model evaluation — Yes (base model ID xai.grok-4.7 only; inference parameters are not supported) | Server-side tool use — No Intelligent prompt routing — No Count tokens — No Explicit Prompt Caching — No |
 
 ## Pricing
 
@@ -57,9 +60,14 @@ The following table shows on-demand pricing for Grok 4.7 by inference option.
 | Geo CRIS | $2.20 | $6.60 | $0.55 |
 | Global CRIS | $2.00 | $6.00 | $0.50 |
 
+AWS GovCloud (US)
+
+| Inference option | Input | Output | Cache read |
+| Geo CRIS | $2.64 | $7.92 | $0.66 |
+
 All prices are per 1 million tokens. Pricing shown is for the Standard tier.
 
-Priority and Flex tier support: In addition to Standard, Grok 4.7 supports the Priority and Flex service tiers. Priority is billed at 1.75 times the Standard per-token rate (a 75% premium) and Flex at 0.5 times the Standard rate (a 50% discount). Apply these multipliers to the Standard rates shown above. For details on each service tier, see service tiers.
+Priority and Flex tier support: In addition to Standard, Grok 4.7 supports the Priority and Flex service tiers on the Responses, Chat Completions, and Invoke APIs. The Converse API supports the Standard tier only for this model; requesting priority or flex through Converse returns a validation error. Priority is billed at 1.75 times the Standard per-token rate (a 75% premium) and Flex at 0.5 times the Standard rate (a 50% discount). Apply these multipliers to the Standard rates shown above. For details on each service tier, see service tiers.
 
 ## Programmatic Access
 
@@ -68,14 +76,14 @@ Use the following model IDs and endpoint URLs to access this model programmatica
 | Endpoint | Model ID | In-Region endpoint URL | Geo inference ID | Global inference ID |
 | bedrock-runtime | xai.grok-4.7 | Not supported | us.xai.grok-4.7 | global.xai.grok-4.7 |
 
-On bedrock-runtime, the base URL is "https://bedrock-runtime.{region}.amazonaws.com/openai/v1" and requests must name the geographic cross-Region inference ID us.xai.grok-4.7 or global.xai.grok-4.7 as the model.
+On bedrock-runtime, the base URL is "https://bedrock-runtime.{region}.amazonaws.com/openai/v1" and requests must name the geographic cross-Region inference ID us.xai.grok-4.7 or the Global cross-Region inference ID global.xai.grok-4.7 as the model.
 
 ## Service Tiers
 
-Amazon Bedrock offers multiple service tiers to match your workload requirements. Standard provides pay-per-token access with no commitment (set "service_tier": "default" or omit the field). Priority delivers faster, prioritized processing for a price premium (set "service_tier": "priority"). Flex provides lower-cost access for flexible, non-time-sensitive workloads (set "service_tier": "flex"). For more information, see service tiers.
+Amazon Bedrock offers multiple service tiers to match your workload requirements. Standard provides pay-per-token access with no commitment (set "service_tier": "default" or omit the field). Priority delivers faster, prioritized processing for a price premium (set "service_tier": "priority"). Flex provides lower-cost access for flexible, non-time-sensitive workloads (set "service_tier": "flex"). For this model, Priority and Flex are available on the Responses, Chat Completions, and Invoke APIs only — the Converse API supports Standard only. For more information, see service tiers.
 
 | Standard | Priority | Flex | Reserved |
-| | | | |
+| Yes | Yes | Yes | No |
 
 ## Regional Availability
 
@@ -86,35 +94,37 @@ Amazon Bedrock offers three inference options: In-Region keeps requests within a
 Grok 4.7 is available on the bedrock-runtime endpoint using Geo (US) and Global cross-Region inference. The following table shows availability by Region.
 
 | Region | In-Region | Geo | Global |
-| us-east-1 (N. Virginia) | | | |
-| us-east-2 (Ohio) | | | |
-| us-west-1 (N. California) | | | |
-| us-west-2 (Oregon) | | | |
-| ca-central-1 (Canada) | | | |
-| ca-west-1 (Calgary) | | | |
-| eu-north-1 (Stockholm) | | | |
-| eu-west-1 (Ireland) | | | |
-| eu-west-2 (London) | | | |
-| eu-west-3 (Paris) | | | |
-| eu-central-1 (Frankfurt) | | | |
-| eu-central-2 (Zurich) | | | |
-| eu-south-1 (Milan) | | | |
-| eu-south-2 (Spain) | | | |
-| ap-northeast-1 (Tokyo) | | | |
-| ap-northeast-2 (Seoul) | | | |
-| ap-northeast-3 (Osaka) | | | |
-| ap-south-1 (Mumbai) | | | |
-| ap-south-2 (Hyderabad) | | | |
-| ap-southeast-1 (Singapore) | | | |
-| ap-southeast-2 (Sydney) | | | |
-| ap-southeast-3 (Jakarta) | | | |
-| ap-southeast-4 (Melbourne) | | | |
-| ap-southeast-5 (Malaysia) | | | |
-| ap-southeast-7 (Thailand) | | | |
-| ap-east-2 (Taipei) | | | |
-| me-central-1 (UAE) | | | |
-| il-central-1 (Tel Aviv) | | | |
-| sa-east-1 (São Paulo) | | | |
+| us-east-1 (N. Virginia) | No | Yes | Yes |
+| us-east-2 (Ohio) | No | Yes | Yes |
+| us-west-1 (N. California) | No | Yes | Yes |
+| us-west-2 (Oregon) | No | Yes | Yes |
+| ca-central-1 (Canada) | No | Yes | Yes |
+| ca-west-1 (Calgary) | No | Yes | No |
+| eu-north-1 (Stockholm) | No | No | Yes |
+| eu-west-1 (Ireland) | No | No | Yes |
+| eu-west-2 (London) | No | No | Yes |
+| eu-west-3 (Paris) | No | No | Yes |
+| eu-central-1 (Frankfurt) | No | No | Yes |
+| eu-central-2 (Zurich) | No | No | Yes |
+| eu-south-1 (Milan) | No | No | Yes |
+| eu-south-2 (Spain) | No | No | Yes |
+| ap-northeast-1 (Tokyo) | No | No | Yes |
+| ap-northeast-2 (Seoul) | No | No | Yes |
+| ap-northeast-3 (Osaka) | No | No | Yes |
+| ap-south-1 (Mumbai) | No | No | Yes |
+| ap-south-2 (Hyderabad) | No | No | Yes |
+| ap-southeast-1 (Singapore) | No | No | Yes |
+| ap-southeast-2 (Sydney) | No | No | Yes |
+| ap-southeast-3 (Jakarta) | No | No | Yes |
+| ap-southeast-4 (Melbourne) | No | No | Yes |
+| ap-southeast-5 (Malaysia) | No | No | Yes |
+| ap-southeast-7 (Thailand) | No | No | Yes |
+| ap-east-2 (Taipei) | No | No | Yes |
+| me-central-1 (UAE) | No | No | Yes |
+| il-central-1 (Tel Aviv) | No | No | Yes |
+| sa-east-1 (São Paulo) | No | No | Yes |
+| us-gov-east-1 (AWS GovCloud (US-East)) | No | Yes | No |
+| us-gov-west-1 (AWS GovCloud (US-West)) | No | Yes | No |
 
 Geo inference details
 
@@ -142,8 +152,7 @@ Step 1 - AWS Account: If you have an AWS account already, skip this step. If you
 
 Step 2 - API key: Go to the Amazon Bedrock console and generate a long-term API key.
 
-###### Using OpenAI-compatible SDKs with xAI models
-
+Using OpenAI-compatible SDKs with xAI models
 Grok 4.7 is an xAI model. Amazon Bedrock serves its Responses and Chat Completions APIs through OpenAI-compatible endpoints, so those examples use the OpenAI Python SDK as the client. Configure the SDK with your Amazon Bedrock API key and an Amazon Bedrock base URL as shown below. The requests invoke the xAI model on Amazon Bedrock and are not sent to OpenAI.
 
 Step 3 - Get the SDK: To use this getting started guide, you must have Python already installed. Then install the relevant software depending on the APIs you are using.
@@ -163,8 +172,7 @@ bedrock-runtime
 OPENAI_API_KEY="<provide your Bedrock API key>"
 OPENAI_BASE_URL="https://bedrock-runtime.us-east-1.amazonaws.com/openai/v1"
 
-###### Cross-Region inference profile required
-
+Cross-Region inference profile required
 On bedrock-runtime, name a cross-Region inference profile as the model — us.xai.grok-4.7 or global.xai.grok-4.7. This model is not available for in-Region inference on that endpoint. Your IAM identity also needs bedrock:InvokeModel on your account's default project (arn:aws:bedrock:{region}:{account-id}:project/default) in addition to the inference profile.
 
 Step 5 - Run your first inference request: Save the file as bedrock-first-request.py
@@ -207,7 +215,7 @@ messages=[
 {"role": "user", "content": [{"text": "Can you explain the features of Amazon Bedrock?"}]}
 ]
 )
-print(response["output"]["message"]["content"][0]["text"])
+print(response)
 
 ## Usage Considerations and Limitations
 
@@ -221,3 +229,6 @@ include=["reasoning.encrypted_content"],
 input="Explain quantum entanglement simply."
 )
 print(response.output_text)
+
+-
+Reasoning summaries — On the Responses API, reasoning.summary accepts "auto", "concise", or "detailed". If you omit reasoning.summary, a reasoning summary is returned by default, and the response's reasoning object reports it as summary: "detailed". Summaries are returned as reasoning output items with summary_text. When you stream the response, they arrive as response.reasoning_summary_text.delta events. Encrypted reasoning content remains available by passing include: ["reasoning.encrypted_content"]. On the Converse and ConverseStream operations (bedrock-runtime), the summary is returned in reasoningContent.reasoningText, and you can send it back in later turns. The Chat Completions API does not return reasoning.

@@ -3,9 +3,9 @@
   "urls": [
     "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-opus-5-5.html"
   ],
-  "fetched_at": "2026-10-08T19:48:41Z",
-  "etag": "\"qIMN8JjOcBXah0alNzxjg31vUx4=-gzip\"",
-  "last_modified": "Thu, 08 Oct 2026 19:30:25 GMT",
-  "sha256": "2f66919663fd1c2199114885de56496a90ac910d28fb9319ffc3fcdc3f9d67d4",
+  "fetched_at": "2026-12-26T11:38:40Z",
+  "etag": "\"T3s6bW5ae1329RR9jAZyi8dPzl8=-gzip\"",
+  "last_modified": "Fri, 25 Dec 2026 12:59:43 GMT",
+  "sha256": "877650e0995bdaa07000266efee08a512fe67e0873c0657d782291b0760b7f71",
   "normalizer_version": 1
 }
