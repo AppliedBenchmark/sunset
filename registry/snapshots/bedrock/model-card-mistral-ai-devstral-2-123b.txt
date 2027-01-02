@@ -19,6 +19,9 @@ Legacy period: at least 6 months
 Model lifecycle policy: Model lifecycle (For Models Launched Prior to Sept 7 2026)
 
 -
+Legacy date: September 30, 2026
+
+-
 Model EOL date: March 30, 2027
 
 -
@@ -34,15 +37,14 @@ Context window: 256K tokens
 Max output tokens: 32K
 
 | Input Modalities | Output Modalities | APIs supported | Endpoints supported |
-| Audio | Embedding | Responses | bedrock-runtime |
-| Image | Image | Chat Completions | bedrock-mantle |
-| Speech | Speech | Invoke | |
-| Text | Text | Converse | |
-| Video | Video | | |
+| Audio — No | Embedding — No | Responses — No | bedrock-runtime — Yes |
+| Image — No | Image — No | Chat Completions — Yes | bedrock-mantle — Yes |
+| Speech — No | Speech — No | Invoke — Yes | |
+| Text — Yes | Text — Yes | Converse — Yes | |
+| Video — No | Video — No | | |
 
-###### Tip
-
-Whenever possible, we recommend using the bedrock-runtime endpoint for new applications. See Endpoints supported by Amazon Bedrock for details.
+Tip
+Whenever possible, we recommend using the bedrock-runtime endpoint for new applications. See Inference endpoints supported by Amazon Bedrock for details.
 
 ## Capabilities and Features
 
@@ -51,12 +53,12 @@ Bedrock Features
 Features supported using bedrock-mantle endpoint
 
 | Supported | Not Supported |
-| Projects Client-side tool calling | Server-side tool calling |
+| Projects — Yes Client-side tool calling — Yes | Server-side tool calling — No Watermarking — No |
 
 Features supported using bedrock-runtime endpoint
 
 | Supported | Not Supported |
-| Response streaming Guardrails Model evaluation Prompt management Flows Agents Structured outputs | Intelligent prompt routing Abuse detection Prompt optimization Count tokens Knowledge base |
+| Response streaming — Yes Guardrails — Yes Model evaluation — Yes Prompt management — Yes Flows — Yes Agents — Yes Structured outputs — Yes | Intelligent prompt routing — No Abuse detection — No Prompt optimization — No Count tokens — No Knowledge base — No Watermarking — No |
 
 ## Pricing
 
@@ -77,7 +79,7 @@ For example, if region is us-east-1 (N. Virginia), then the bedrock-runtime endp
 Amazon Bedrock offers multiple service tiers to match your workload requirements. Standard provides pay-per-token access with no commitment (set "service_tier": "default" or omit the field). Priority delivers the fastest response times for a price premium (set "service_tier": "priority"). Flex provides lower-cost access for flexible, non-time-sensitive workloads (set "service_tier": "flex"). Reserved provides dedicated throughput with a term commitment for predictable workloads; it is set at the account level rather than per request (contact your AWS account team to enable). For more information, see service tiers.
 
 | Standard | Priority | Flex | Reserved |
-| | | | |
+| Yes | Yes | Yes | No |
 
 ## Regional Availability
 
@@ -86,22 +88,22 @@ Regional availability at a glance
 Amazon Bedrock offers three inference options: In-Region keeps requests within a single Region for strict compliance, Geo Cross-Region routes across Regions within a geography (such as US, EU, and APAC) while respecting data residency, and Global Cross-Region routes anywhere worldwide when there are no residency constraints. Refer to the Regional availability by models page for more details.
 
 | Region | In-Region | Geo | Global |
-| us-east-1 (N. Virginia) | | | |
-| us-east-2 (Ohio) | | | |
-| us-west-2 (Oregon) | | | |
-| eu-central-1 (Frankfurt) | | | |
-| eu-north-1 (Stockholm) | | | |
-| eu-south-1 (Milan) | | | |
-| eu-west-1 (Ireland) | | | |
-| eu-west-2 (London) | | | |
-| ap-northeast-1 (Tokyo) | | | |
-| ap-southeast-2 (Sydney) | | | |
-| ap-southeast-3 (Jakarta) | | | |
-| sa-east-1 (São Paulo) | | | |
-| ap-southeast-4 (Melbourne) | | | |
-| ap-northeast-2 (Seoul) | | | |
-| ap-south-1 (Mumbai) | | | |
-| ap-southeast-1 (Singapore) | | | |
+| us-east-1 (N. Virginia) | Yes | No | No |
+| us-east-2 (Ohio) | Yes | No | No |
+| us-west-2 (Oregon) | Yes | No | No |
+| eu-central-1 (Frankfurt) | Yes | No | No |
+| eu-north-1 (Stockholm) | Yes | No | No |
+| eu-south-1 (Milan) | Yes | No | No |
+| eu-west-1 (Ireland) | Yes | No | No |
+| eu-west-2 (London) | Yes | No | No |
+| ap-northeast-1 (Tokyo) | Yes | No | No |
+| ap-southeast-2 (Sydney) | Yes | No | No |
+| ap-southeast-3 (Jakarta) | Yes | No | No |
+| sa-east-1 (São Paulo) | Yes | No | No |
+| ap-southeast-4 (Melbourne) | Yes | No | No |
+| ap-northeast-2 (Seoul) | Yes | No | No |
+| ap-south-1 (Mumbai) | Yes | No | No |
+| ap-southeast-1 (Singapore) | Yes | No | No |
 
 ## Quotas and Limits
 

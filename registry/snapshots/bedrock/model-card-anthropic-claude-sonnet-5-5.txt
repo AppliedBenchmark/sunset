@@ -34,7 +34,10 @@ Context window: 1M tokens
 Max output tokens: 128K
 
 -
-Reasoning: Supported (adaptive thinking is on by default; effort level configurable — low, medium, high, xhigh, max; default: high)
+Reasoning: Supported (adaptive thinking is on by default; thinking.type: "disabled" is not supported, so use "between_tools" to turn off up-front thinking at high effort or below; effort level configurable — low, medium, high, xhigh, max; default: high) See Adaptive thinking.
+
+-
+Preserved thinking: Thinking blocks are bound to the model and the conversation prefix that produced them. If you change earlier turns, the request can return a 400 error, depending on when your AWS account first used Claude on Amazon Bedrock. On Claude Sonnet 5.5, thinking blocks are also bound to the AWS account that produced them. For more information, see Preserved thinking.
 
 -
 Knowledge cutoff: June 2026
@@ -43,35 +46,34 @@ Knowledge cutoff: June 2026
 Marketplace product ID: prod-pjfguoisodbd6
 
 | Input Modalities | Output Modalities |
-| Audio | Embedding |
-| Image | Image |
-| Speech | Speech |
-| Text | Text |
-| Video | Video |
+| Audio — No | Embedding — No |
+| Image — Yes | Image — No |
+| Speech — No | Speech — No |
+| Text — Yes | Text — Yes |
+| Video — No | Video — No |
 
 ## Endpoints and APIs supported
 
-The following tables show which endpoints and APIs are supported for Claude Sonnet 5.5. For more information, see APIs supported by Amazon Bedrock and Endpoints supported by Amazon Bedrock.
+The following tables show which endpoints and APIs are supported for Claude Sonnet 5.5. For more information, see APIs supported by Amazon Bedrock and Inference endpoints supported by Amazon Bedrock.
 
 Endpoint support
 
 | Endpoint | Supported |
-| bedrock-runtime | |
-| bedrock-mantle | |
+| bedrock-runtime | Yes |
+| bedrock-mantle | Yes |
 
 APIs supported on bedrock-runtime endpoint
 
 | Messages | Responses | Chat Completions | Converse | Invoke |
-| | | | | |
+| Yes | No | No | Yes | Yes |
 
 APIs supported on bedrock-mantle endpoint
 
 | Messages | Responses | Chat Completions | Converse | Invoke |
-| | | | | |
+| Yes | No | No | No | No |
 
-###### Tip
-
-Whenever possible, we recommend using the bedrock-runtime endpoint for new applications. See Endpoints supported by Amazon Bedrock for details.
+Tip
+Whenever possible, we recommend using the bedrock-runtime endpoint for new applications. See Inference endpoints supported by Amazon Bedrock for details.
 
 ## Capabilities and Features
 
@@ -80,14 +82,14 @@ Bedrock Features
 Features supported using bedrock-runtime endpoint
 
 | Supported | Not Supported |
-| Response streaming Implicit Prompt Caching Explicit Prompt Caching Abuse detection Guardrails Prompt optimization Knowledge base Model evaluation Prompt management Flows Agents Computer use | Intelligent prompt routing Count tokens Structured outputs |
+| Response streaming — Yes Explicit Prompt Caching — Yes Abuse detection — Yes Guardrails — Yes Prompt optimization — Yes Knowledge base — Yes Model evaluation — Yes Prompt management — Yes Flows — Yes Agents — Yes Computer use — Yes Client-side tool calling — Yes (tool_choice types auto and none only) Server-side tool use — Yes (tool search only; regex and BM25) Application inference profiles — Yes Invocation logs — Yes Structured outputs — Yes Watermarking — Yes | Intelligent prompt routing — No Count tokens — No Implicit Prompt Caching — No |
 
 Features supported using bedrock-mantle endpoint
 
 | Supported | Not Supported |
-| Response streaming Implicit Prompt Caching Explicit Prompt Caching Abuse detection Count tokens Computer use | Guardrails Prompt optimization Knowledge base Model evaluation Prompt management Flows Agents Intelligent prompt routing Structured outputs |
+| Response streaming — Yes Explicit Prompt Caching — Yes Abuse detection — Yes Count tokens — Yes Computer use — Yes Server-side tool use — Yes (tool search only; regex and BM25) Structured outputs — Yes Watermarking — Yes | Guardrails — No Prompt optimization — No Knowledge base — No Model evaluation — No Prompt management — No Flows — No Agents — No Intelligent prompt routing — No Implicit Prompt Caching — No |
 
-Implicit and Explicit Prompt Caching using bedrock-runtime and bedrock-mantle endpoints
+Explicit Prompt Caching using bedrock-runtime and bedrock-mantle endpoints
 
 For more information, see Prompt caching for faster model inference.
 
@@ -101,12 +103,30 @@ For more information, see Computer use.
 | Tool type | Beta header |
 | computer_20251124 | computer-use-2025-11-24 |
 
+Client tools and toolsets using bedrock-runtime endpoint
+
+For more information, see Tool use.
+
+| Tool type | Beta header |
+| computer_toolset_20260801 | None required |
+| browser_toolset_20260801 | None required |
+| bash_20250124 | None required |
+| text_editor_20250728 | None required |
+| memory_20250818 | None required |
+
 Compaction using bedrock-runtime endpoint
 
 For more information, see Compaction.
 
 | Compaction supported | Beta value |
-| Yes | compact-2026-09-04 |
+| Yes | compact-2026-09-04, compact-2026-01-12 |
+
+Fallback credit for refused requests (beta)
+
+When Claude Sonnet 5.5 refuses a request, the response can include a fallback credit token. Redeem the token when you retry the same request on a fallback model, and the retry is billed for the cached conversation prefix at cache-read rates instead of cache-write rates. For more information, see Fallback credit for refused requests (beta).
+
+| Supported endpoints | Beta value | Valid fallback models |
+| bedrock-runtime, bedrock-mantle | fallback-credit-2026-07-01 | Claude Sonnet 5 (anthropic.claude-sonnet-5) |
 
 ## Pricing
 
@@ -117,17 +137,24 @@ This model is a third-party model offered and billed through AWS Marketplace. Ch
 Use the following model IDs and endpoint URLs to access this model programmatically. For more information about the available APIs and endpoints, see APIs supported and Endpoints supported.
 
 | Endpoint | Model ID | In-Region endpoint URL | Geo inference ID | Global inference ID |
-| bedrock-runtime | anthropic.claude-sonnet-5-5 | N/A | us.anthropic.claude-sonnet-5-5 eu.anthropic.claude-sonnet-5-5 au.anthropic.claude-sonnet-5-5 | global.anthropic.claude-sonnet-5-5 |
+| bedrock-runtime | anthropic.claude-sonnet-5-5 | https://bedrock-runtime.{region}.amazonaws.com | us.anthropic.claude-sonnet-5-5 ca.anthropic.claude-sonnet-5-5 eu.anthropic.claude-sonnet-5-5 au.anthropic.claude-sonnet-5-5 jp.anthropic.claude-sonnet-5-5 | global.anthropic.claude-sonnet-5-5 |
 | bedrock-mantle | anthropic.claude-sonnet-5-5 | https://bedrock-mantle.{region}.api.aws/anthropic/v1/messages | N/A | N/A |
 
 For example, to use Global cross-Region inference from us-east-1 (N. Virginia), use the endpoint URL "https://bedrock-runtime.us-east-1.amazonaws.com" with the inference profile ID "global.anthropic.claude-sonnet-5-5".
+
+Note
+For this model, In-Region inference on the bedrock-runtime endpoint with the bare model ID is available only in eu-west-2 (London). From any other Region, use a geo or global inference profile ID.
 
 ## Service Tiers
 
 Amazon Bedrock offers multiple service tiers to match your workload requirements. Standard provides pay-per-token access with no commitment (set "service_tier": "default" or omit the field). Priority delivers the fastest response times for a price premium (set "service_tier": "priority"). Flex provides lower-cost access for flexible, non-time-sensitive workloads (set "service_tier": "flex"). Reserved provides dedicated throughput with a term commitment for predictable workloads; it is set at the account level rather than per request (contact your AWS account team to enable). For more information, see service tiers.
 
-| Standard | Priority | Flex | Reserved | Batch |
-| | | | | |
+| Standard | Priority | Flex | Reserved |
+| Yes | No | No | No |
+
+## Batch Inference
+
+Claude Sonnet 5.5 doesn't support batch inference. Batch inference processes many prompts asynchronously as a single job, reading the prompts from files in Amazon S3 and writing the responses to Amazon S3. For the models that support it, see Process multiple prompts with batch inference.
 
 ## Regional Availability
 
@@ -135,51 +162,54 @@ Regional availability at a glance
 
 Amazon Bedrock offers three inference options: In-Region keeps requests within a single Region for strict compliance, Geo Cross-Region routes across Regions within a geography (such as US, EU, and APAC) while respecting data residency, and Global Cross-Region routes anywhere worldwide when there are no residency constraints. Refer to the Regional availability by models page for more details.
 
+Important
+This model is offered through one or more inference profiles designated as inference profiles with limited model selection. These profiles are expected to offer a narrower selection of models, and new models or model versions might not be released for them. Before you take a dependency on one of these inference profiles, review Inference profiles with limited model selection and plan for model lifecycle events.
+
 Availability differs by endpoint.
 
 Availability using the bedrock-runtime endpoint
 
 | Region | In-Region | Geo | Global |
-| us-east-1 (N. Virginia) | | | |
-| us-east-2 (Ohio) | | | |
-| us-west-1 (N. California) | | | |
-| us-west-2 (Oregon) | | | |
-| ca-central-1 (Canada) | | | |
-| ca-west-1 (Calgary) | | | |
-| us-gov-west-1 (GovCloud West) | | | |
-| us-gov-east-1 (GovCloud East) | | | |
-| eu-central-1 (Frankfurt) | | | |
-| eu-central-2 (Zurich) | | | |
-| eu-north-1 (Stockholm) | | | |
-| eu-south-1 (Milan) | | | |
-| eu-south-2 (Spain) | | | |
-| eu-west-1 (Ireland) | | | |
-| eu-west-2 (London) | | | |
-| eu-west-3 (Paris) | | | |
-| ap-east-2 (Taipei) | | | |
-| ap-northeast-1 (Tokyo) | | | |
-| ap-northeast-2 (Seoul) | | | |
-| ap-northeast-3 (Osaka) | | | |
-| ap-south-1 (Mumbai) | | | |
-| ap-south-2 (Hyderabad) | | | |
-| ap-southeast-1 (Singapore) | | | |
-| ap-southeast-2 (Sydney) | | | |
-| ap-southeast-3 (Jakarta) | | | |
-| ap-southeast-4 (Melbourne) | | | |
-| ap-southeast-5 (Malaysia) | | | |
-| ap-southeast-6 (New Zealand) | | | |
-| ap-southeast-7 (Thailand) | | | |
-| il-central-1 (Tel Aviv) | | | |
-| me-central-1 (UAE) | | | |
-| me-south-1 (Bahrain) | | | |
-| af-south-1 (Cape Town) | | | |
-| sa-east-1 (São Paulo) | | | |
-| mx-central-1 (Mexico) | | | |
+| us-east-1 (N. Virginia) | No | Yes | Yes |
+| us-east-2 (Ohio) | No | Yes | Yes |
+| us-west-1 (N. California) | No | Yes | Yes |
+| us-west-2 (Oregon) | No | Yes | Yes |
+| ca-central-1 (Canada) | No | Yes | Yes |
+| ca-west-1 (Calgary) | No | Yes | Yes |
+| us-gov-west-1 (GovCloud West) | No | Yes | No |
+| us-gov-east-1 (GovCloud East) | No | Yes | No |
+| eu-central-1 (Frankfurt) | No | Yes | Yes |
+| eu-central-2 (Zurich) | No | Yes | Yes |
+| eu-north-1 (Stockholm) | No | Yes | Yes |
+| eu-south-1 (Milan) | No | Yes | Yes |
+| eu-south-2 (Spain) | No | Yes | Yes |
+| eu-west-1 (Ireland) | No | Yes | Yes |
+| eu-west-2 (London) | Yes | Yes | Yes |
+| eu-west-3 (Paris) | No | Yes | Yes |
+| ap-east-2 (Taipei) | No | No | Yes |
+| ap-northeast-1 (Tokyo) | No | Yes | Yes |
+| ap-northeast-2 (Seoul) | No | No | Yes |
+| ap-northeast-3 (Osaka) | No | Yes | Yes |
+| ap-south-1 (Mumbai) | No | No | Yes |
+| ap-south-2 (Hyderabad) | No | No | Yes |
+| ap-southeast-1 (Singapore) | No | No | Yes |
+| ap-southeast-2 (Sydney) | No | Yes | Yes |
+| ap-southeast-3 (Jakarta) | No | No | Yes |
+| ap-southeast-4 (Melbourne) | No | Yes | Yes |
+| ap-southeast-5 (Malaysia) | No | No | Yes |
+| ap-southeast-6 (New Zealand) | No | No | Yes |
+| ap-southeast-7 (Thailand) | No | No | Yes |
+| il-central-1 (Tel Aviv) | No | No | Yes |
+| me-central-1 (UAE) | No | No | Yes |
+| me-south-1 (Bahrain) | No | No | Yes |
+| af-south-1 (Cape Town) | No | No | Yes |
+| sa-east-1 (São Paulo) | No | No | Yes |
+| mx-central-1 (Mexico) | No | No | Yes |
 
 Availability using the bedrock-mantle endpoint
 
 | Region | In-Region | Geo | Global |
-| us-gov-west-1 (GovCloud West) | | | |
+| us-gov-west-1 (GovCloud West) | Yes | No | No |
 
 Geo inference details
 
@@ -196,6 +226,14 @@ Geo inference ID: us.anthropic.claude-sonnet-5-5
 | us-west-2 (Oregon) | us-east-1 (N. Virginia), us-east-2 (Ohio), us-west-2 (Oregon) |
 | ca-central-1 (Canada) | ca-central-1 (Canada), us-east-1 (N. Virginia), us-east-2 (Ohio), us-west-2 (Oregon) |
 | ca-west-1 (Calgary) | ca-west-1 (Calgary), us-east-1 (N. Virginia), us-east-2 (Ohio), us-west-2 (Oregon) |
+
+Geo: CA
+
+Geo inference ID: ca.anthropic.claude-sonnet-5-5
+
+| Source Region | Destination Regions |
+| ca-central-1 (Canada) | ca-central-1 (Canada), ca-west-1 (Calgary) |
+| ca-west-1 (Calgary) | ca-central-1 (Canada), ca-west-1 (Calgary) |
 
 Geo: EU
 
@@ -219,9 +257,19 @@ Geo inference ID: au.anthropic.claude-sonnet-5-5
 | ap-southeast-2 (Sydney) | ap-southeast-2 (Sydney), ap-southeast-4 (Melbourne) |
 | ap-southeast-4 (Melbourne) | ap-southeast-2 (Sydney), ap-southeast-4 (Melbourne) |
 
+Geo: JP
+
+Geo inference ID: jp.anthropic.claude-sonnet-5-5
+
+| Source Region | Destination Regions |
+| ap-northeast-1 (Tokyo) | ap-northeast-1 (Tokyo), ap-northeast-3 (Osaka) |
+| ap-northeast-3 (Osaka) | ap-northeast-1 (Tokyo), ap-northeast-3 (Osaka) |
+
 ## Quotas and Limits
 
 Your AWS account has default quotas for Amazon Bedrock. These quotas might change depending on regional factors, payment history, or approval of a quota increase request. For more details, see Quotas for Amazon Bedrock and the limits for the model.
+
+The burndown rate for Anthropic Claude Sonnet 5.5 on the bedrock-runtime endpoint is 10x for output tokens (1 output token consumes 10 tokens from your quotas). For more information, see How tokens are counted in Amazon Bedrock.
 
 ## Sample Code
 
